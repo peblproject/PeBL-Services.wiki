@@ -1,0 +1,25 @@
+1. If you haven't done so already, download the latest stable version of the PeBL Services from: https://github.com/peblproject/PeBL-Services/releases/latest/download/PeBLServices.zip
+
+2. Install and configure Redis which will be used as a session cache and message queue for PeBL Services.
+
+3. Set up an OpenID Connect 1.0 provider if not already available.
+
+4. Extract the contents of PeBLServices.zip to the desired location on your server.
+
+5. Edit the serverConfig.json file and update the values marked as CHANGEME.
+
+**serverName** - This is the URL your PeBL Services server is available at.  
+**validRedirectDomains** - These are domains that the PeBL Services will allow redirects to, for example your PeBL WebReader server.  
+**privateKeyPath** - This is the filepath for your SSL certificate private key.  
+**certificatePath** - This is the filepath for your SSL certificate.  
+**authenticationUrl** - This is the URL for your OpenID Connect provider.  
+**authenticationClientSecret** - This is the secret key that allows PeBL Services to communicate with your OpenID Connect provider.  
+**authenticationClientId** - This is the ID for PeBL Services in your OpenID Connect provider.  
+**authenticationRedirectURIs** - This should be your serverName + /redirect, e.g ["myservices.com/redirect"]  
+**redisAuth** - This is the password for your Redis DB.  
+**sessionSecret** - A long key of your choosing which will be used to secure sessions.  
+**logFileDirectory** - A path to a directory on your server where log files should be saved.  
+**lrsUrl** - The URL for your LRS where xAPI statements will be stored.  
+**Authorization** - The secret key for your LRS which will permit PeBL Services to store xAPI statements to it.
+
+6. Start the PeBL Services NodeJS server. The command is `node main.js serverConfig.json`, but it is recommended to use a process manager like systemd or PM2 to handle this so that the process will be restarted automatically when necessary.
