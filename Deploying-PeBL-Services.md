@@ -1,6 +1,7 @@
 ### PeBL Services Runtime Dependencies
 
 * nodejs                                    13.14.0+
+* npm                                       6.14.0+
 
 ### External System Runtime Dependencies
 
