@@ -28,6 +28,10 @@
 
 5. Edit the serverConfig.json file and update the values marked as CHANGEME.
 
+6. Run `npm install --only=production` in the directory where you unpackaged the zip file to install necessary dependencies for the NodeJS server.
+
+7. Start the PeBL Services NodeJS server. The command is `node main.js serverConfig.json`, but it is recommended to use a process manager like systemd or PM2 to handle this so that the process will be restarted automatically when necessary.
+
 ## Configuration
 
 **serverName** - This is the URL your PeBL Services server is available at, e.g "myservices.com"  
@@ -58,6 +62,3 @@
 
 **systemAdmins** - These are users within your OpenID Connect provider which should be given system admin permissions in PeBL Services, e.g ["john.smith", "jane.doe"]
 
-6. Run `npm install --only=production` in the directory where you unpackaged the zip file to install necessary dependencies for the NodeJS server.
-
-7. Start the PeBL Services NodeJS server. The command is `node main.js serverConfig.json`, but it is recommended to use a process manager like systemd or PM2 to handle this so that the process will be restarted automatically when necessary.
