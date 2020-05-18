@@ -1,3 +1,23 @@
+### PeBL Services Runtime Dependencies
+
+* nodejs                                    13.14.0+
+
+### External System Runtime Dependencies
+
+* Redis                                     5.0.8+
+* xAPI compliant LRS                        1.0.3
+* OpenID Connect Identity Management        1.0
+* PeBL Web Reader                           QA_1.2.25+
+
+### Misc Runtime Dependencies
+
+* SSL certificates for PeBL Services
+* Domain name for PeBL Services
+* Domain name for PeBL Web Reader which will use PeBL Services
+* Redis must use an auth password
+
+### Installation
+
 1. If you haven't done so already, download the latest stable version of the PeBL Services from: https://github.com/peblproject/PeBL-Services/releases/latest/download/PeBLServices.zip
 
 2. Install and configure Redis which will be used as a session cache and message queue for PeBL Services.
@@ -7,6 +27,8 @@
 4. Extract the contents of PeBLServices.zip to the desired location on your server.
 
 5. Edit the serverConfig.json file and update the values marked as CHANGEME.
+
+## Configuration
 
 **serverName** - This is the URL your PeBL Services server is available at, e.g "myservices.com"  
 
